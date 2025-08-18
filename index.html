@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Basic -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <!-- Site Metas -->
+    <meta name="keywords" content="" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <link rel="shortcut icon" href="/resources/static/images/favicon.png" type="image/x-icon">
+  
+    <title> StudyEasy Demo </title>
+  
+    <!-- Bootstrap CSS -->
+    <style>
+      /* Bootstrap Core Styles */
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.5; color: #212529; background-color: #fff; }
+      .container { width: 100%; padding-right: 15px; padding-left: 15px; margin-right: auto; margin-left: auto; }
+      @media (min-width: 576px) { .container { max-width: 540px; } }
+      @media (min-width: 768px) { .container { max-width: 720px; } }
+      @media (min-width: 992px) { .container { max-width: 960px; } }
+      @media (min-width: 1200px) { .container { max-width: 1140px; } }
+      .row { display: flex; flex-wrap: wrap; margin-right: -15px; margin-left: -15px; }
+      .col-md-4, .col-md-6 { position: relative; width: 100%; padding-right: 15px; padding-left: 15px; }
+      @media (min-width: 768px) { .col-md-4 { flex: 0 0 33.333333%; max-width: 33.333333%; } .col-md-6 { flex: 0 0 50%; max-width: 50%; } }
+      .navbar { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 0.5rem 1rem; }
+      .navbar-brand { display: inline-block; padding-top: 0.3125rem; padding-bottom: 0.3125rem; margin-right: 1rem; font-size: 1.25rem; line-height: inherit; white-space: nowrap; }
+      .navbar-nav { display: flex; flex-direction: row; padding-left: 0; margin-bottom: 0; list-style: none; }
+      .nav-item { margin-right: 1rem; }
+      .nav-link { display: block; padding: 0.5rem 1rem; text-decoration: none; }
+      .btn { display: inline-block; font-weight: 400; text-align: center; white-space: nowrap; vertical-align: middle; user-select: none; border: 1px solid transparent; padding: 0.375rem 0.75rem; font-size: 1rem; line-height: 1.5; border-radius: 0.25rem; transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out; }
+      .btn-primary { color: #fff; background-color: #007bff; border-color: #007bff; }
+      .btn-secondary { color: #fff; background-color: #6c757d; border-color: #6c757d; }
+      .btn-danger { color: #fff; background-color: #dc3545; border-color: #dc3545; }
+      .btn-warning { color: #212529; background-color: #ffc107; border-color: #ffc107; }
+      .form-control { display: block; width: 100%; padding: 0.375rem 0.75rem; font-size: 1rem; line-height: 1.5; color: #495057; background-color: #fff; background-clip: padding-box; border: 1px solid #ced4da; border-radius: 0.25rem; transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out; }
+      .alert { position: relative; padding: 0.75rem 1.25rem; margin-bottom: 1rem; border: 1px solid transparent; border-radius: 0.25rem; }
+      .alert-danger { color: #721c24; background-color: #f8d7da; border-color: #f5c6cb; }
+      .alert-primary { color: #004085; background-color: #d1ecf1; border-color: #bee5eb; }
+      .form-group { margin-bottom: 1rem; }
+      .modal { position: fixed; top: 0; left: 0; z-index: 1050; display: none; width: 100%; height: 100%; overflow: hidden; outline: 0; }
+      .modal-dialog { position: relative; width: auto; margin: 0.5rem; pointer-events: none; }
+      .modal-content { position: relative; display: flex; flex-direction: column; width: 100%; pointer-events: auto; background-color: #fff; background-clip: padding-box; border: 1px solid rgba(0,0,0,.2); border-radius: 0.3rem; outline: 0; }
+      .modal-header { display: flex; align-items: flex-start; justify-content: space-between; padding: 1rem 1rem; border-bottom: 1px solid #dee2e6; border-top-left-radius: 0.3rem; border-top-right-radius: 0.3rem; }
+      .modal-body { position: relative; flex: 1 1 auto; padding: 1rem; }
+      .modal-footer { display: flex; align-items: center; justify-content: flex-end; padding: 1rem; border-top: 1px solid #dee2e6; }
+    </style>
+
+    <!-- Font Awesome Icons -->
+    <style>
+      .fa { font-family: FontAwesome; font-style: normal; font-weight: normal; text-decoration: inherit; }
+      .fa-envelope:before { content: "\f0e0"; }
+      .fa-facebook:before { content: "\f09a"; }
+      .fa-linkedin:before { content: "\f0e1"; }
+      .fa-instagram:before { content: "\f16d"; }
+    </style>
+
+    <!-- Custom Theme Styles -->
+    <style>
+      /* Theme Colors and Layout */
+      :root {
+        --primary-color: #f76d37;
+        --secondary-color: #1a1a1a;
+        --accent-color: #ffbe33;
+        --text-dark: #333;
+        --text-light: #666;
+        --bg-light: #f8f9fa;
+      }
+
+      body {
+        font-family: 'Open Sans', sans-serif;
+        color: var(--text-dark);
+        background-color: #fff;
+      }
+
+      /* Header Styles */
+      .header_section {
+        background-color: rgba(0, 0, 0, 0.9);
+        padding: 15px 0;
+        position: relative;
+        z-index: 999;
+      }
+
+      .custom_nav-container {
+        padding: 0;
+      }
+
+      .navbar-brand span {
+        color: var(--primary-color);
+        font-size: 28px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .navbar-nav .nav-link {
+        color: #fff;
+        text-transform: uppercase;
+        font-weight: 500;
+        padding: 10px 20px;
+        transition: all 0.3s;
+      }
+
+      .navbar-nav .nav-link:hover {
+        color: var(--primary-color);
+      }
+
+      .navbar-toggler {
+        border: none;
+        outline: none;
+      }
+
+      /* Hero Section */
+      .hero_area {
+        position: relative;
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+      }
+
+      .bg-box {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+
+      .bg-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.3;
+      }
+
+      .sub_page .hero_area {
+        min-height: 200px;
+      }
+
+      /* Content Sections */
+      .layout_padding {
+        padding: 80px 0;
+      }
+
+      .about_section {
+        background-color: var(--bg-light);
+      }
+
+      .book_section {
+        background-color: #fff;
+      }
+
+      .food_section {
+        background-color: var(--bg-light);
+      }
+
+      /* Posts Styling */
+      .posts {
+        background: #fff;
+        padding: 30px;
+        margin-bottom: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+      }
+
+      .posts:hover {
+        transform: translateY(-5px);
+      }
+
+      .posts h3 {
+        color: var(--secondary-color);
+        margin-bottom: 15px;
+      }
+
+      .posts h3 a {
+        color: var(--secondary-color);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .posts h3 a:hover {
+        color: var(--primary-color);
+      }
+
+      .posts h5 {
+        color: var(--text-light);
+        font-size: 14px;
+        margin-bottom: 15px;
+      }
+
+      .posts p {
+        color: var(--text-dark);
+        line-height: 1.8;
+      }
+
+      /* Form Styling */
+      .form_container {
+        background: #fff;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      }
+
+      .form_container h3 {
+        color: var(--secondary-color);
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      .form-control {
+        margin-bottom: 20px;
+        padding: 15px;
+        border: 2px solid #e9ecef;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+
+      .form-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.2rem rgba(247, 109, 55, 0.25);
+      }
+
+      .btn_box {
+        text-align: center;
+        margin-top: 30px;
+      }
+
+      .btn_box button {
+        background: var(--primary-color);
+        color: #fff;
+        padding: 15px 40px;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: 600;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .btn_box button:hover {
+        background: var(--secondary-color);
+        transform: translateY(-2px);
+      }
+
+      /* Heading Container */
+      .heading_container {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .heading_container h4 {
+        color: var(--secondary-color);
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      /* Footer Styles */
+      .footer_section {
+        background-color: var(--secondary-color);
+        color: #fff;
+        padding: 50px 0 20px;
+      }
+
+      .footer-col h4 {
+        color: var(--primary-color);
+        margin-bottom: 20px;
+        font-size: 20px;
+      }
+
+      .footer_contact .contact_link_box a {
+        color: #fff;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .footer_contact .contact_link_box i {
+        margin-right: 10px;
+        color: var(--primary-color);
+      }
+
+      .footer-logo {
+        color: var(--primary-color);
+        font-size: 24px;
+        font-weight: 700;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .footer_social {
+        margin-top: 20px;
+      }
+
+      .footer_social a {
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        background: var(--primary-color);
+        color: #fff;
+        text-align: center;
+        line-height: 40px;
+        border-radius: 50%;
+        margin-right: 10px;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+
+      .footer_social a:hover {
+        background: var(--accent-color);
+        transform: translateY(-3px);
+      }
+
+      .footer-info {
+        text-align: center;
+        margin-top: 30px;
+        padding-top: 30px;
+        border-top: 1px solid #333;
+      }
+
+      .footer-info a {
+        color: var(--primary-color);
+        text-decoration: none;
+      }
+
+      /* Button Overrides */
+      .btn-lg {
+        padding: 12px 24px;
+        font-size: 18px;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 768px) {
+        .hero_area {
+          min-height: 40vh;
+        }
+        
+        .layout_padding {
+          padding: 40px 0;
+        }
+
+        .posts {
+          padding: 20px;
+        }
+
+        .form_container {
+          padding: 20px;
+        }
+
+        .navbar-nav {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .footer_section {
+          text-align: center;
+        }
+
+        .footer_social {
+          text-align: center;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .container {
+          padding-right: 10px;
+          padding-left: 10px;
+        }
+
+        .posts h3 {
+          font-size: 20px;
+        }
+
+        .form-control {
+          padding: 12px;
+        }
+
+        .btn_box button {
+          padding: 12px 30px;
+          font-size: 14px;
+        }
+      }
+
+      /* Utility Classes */
+      .text-center { text-align: center; }
+      .mb-0 { margin-bottom: 0; }
+      .mb-1 { margin-bottom: 0.25rem; }
+      .mb-2 { margin-bottom: 0.5rem; }
+      .mb-3 { margin-bottom: 1rem; }
+      .mb-4 { margin-bottom: 1.5rem; }
+      .mb-5 { margin-bottom: 3rem; }
+      .mt-0 { margin-top: 0; }
+      .mt-1 { margin-top: 0.25rem; }
+      .mt-2 { margin-top: 0.5rem; }
+      .mt-3 { margin-top: 1rem; }
+      .mt-4 { margin-top: 1.5rem; }
+      .mt-5 { margin-top: 3rem; }
+      .p-0 { padding: 0; }
+      .p-1 { padding: 0.25rem; }
+      .p-2 { padding: 0.5rem; }
+      .p-3 { padding: 1rem; }
+      .p-4 { padding: 1.5rem; }
+      .p-5 { padding: 3rem; }
+    </style>
+</head>
+
+<body class="sub_page">
+
+  <div class="hero_area">
+    <div class="bg-box">
+      <img src="/resources/static/images/nav-bg.jpg" alt="">
+    </div>
+    <!-- header section starts -->
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container ">
+          <a class="navbar-brand" href="index.html">
+            <span>
+              StudyEasy
+            </span>
+          </a>
+
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class=""> </span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav  mx-auto ">
+              <li class="nav-item ">
+                <a class="nav-link" href="/">Home </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/register">Register</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/login">login</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/profile">Profile</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/posts/add">Add Post</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/admin">admin</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/logout">logout</a>
+              </li>
+            </ul> 
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- end header section -->
+  </div>
+
+  <!-- posts section -->
+  <section class="about_section layout_padding">
+    <div class="container">
+      <!-- Sample posts (replacing dynamic Thymeleaf content) -->
+      <div class="posts">
+        <h3><a href="#">Getting Started with Spring Boot</a></h3>
+        <h5>Author: John Doe | Created at: 2025-08-18 15:00 | Updated at: 2025-08-18 15:30</h5>
+        <p>Spring Boot makes it easy to create stand-alone, production-grade Spring based Applications that you can "just run". This comprehensive guide will walk you through the fundamentals of building modern web applications with Spring Boot.</p>
+        <hr color="grey"/>
+      </div>
+      
+      <div class="posts">
+        <h3><a href="#">Mastering Thymeleaf Templates</a></h3>
+        <h5>Author: Jane Smith | Created at: 2025-08-18 14:00 | Updated at: 2025-08-18 14:45</h5>
+        <p>Thymeleaf is a modern server-side Java template engine for both web and standalone environments. Learn how to create elegant, natural templates that work seamlessly with Spring Boot applications.</p>
+        <hr color="grey"/>
+      </div>
+
+      <div class="posts">
+        <h3><a href="#">RESTful API Design Best Practices</a></h3>
+        <h5>Author: Mike Johnson | Created at: 2025-08-18 13:30 | Updated at: 2025-08-18 14:00</h5>
+        <p>Building robust and scalable RESTful APIs requires careful planning and adherence to best practices. This post covers essential principles for designing APIs that are both developer-friendly and maintainable.</p>
+        <hr color="grey"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- footer section -->
+  <footer class="footer_section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 footer-col">
+          <div class="footer_contact">
+            <h4>
+              Contact Us
+            </h4>
+            <div class="contact_link_box">
+              <a href="">
+                <i class="fa fa-envelope" aria-hidden="true"></i>
+                <span>
+                  admin@studyeasy.org
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 footer-col">
+          <div class="footer_detail">
+            <a href="" class="footer-logo">
+              studyeasy
+            </a>
+            <p>
+              Follow me :)
+            </p>
+            <div class="footer_social">
+              <a href="https://www.facebook.com/Chaandsheikh">
+                <i class="fa fa-facebook" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/chand-sheikh/">
+                <i class="fa fa-linkedin" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.instagram.com/chaand_sheikh/">
+                <i class="fa fa-instagram" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 footer-col">
+          <h4>
+            Opening Hours
+          </h4>
+          <p>
+            Everyday
+          </p>
+          <p>
+            10.00 Am -10.00 Pm
+          </p>
+        </div>
+      </div>
+      <div class="footer-info">
+        <p>
+          &copy; <span id="displayYear">2025</span> All Rights Reserved By
+          <a href="https://studyeasy.org/">Chaand Sheikh</a><br><br>
+          &copy; <span id="displayYear">2025</span> Distributed By
+          <a href="https://studyeasy.org/" target="_blank">studyeasy</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Inlined JavaScript -->
+    <script>
+      // Set current year
+      document.getElementById('displayYear').textContent = new Date().getFullYear();
+      
+      // Simple navbar toggle for mobile
+      document.querySelector('.navbar-toggler').addEventListener('click', function() {
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        navbarCollapse.style.display = navbarCollapse.style.display === 'block' ? 'none' : 'block';
+      });
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    </script>
+  </footer>
+
+</body>
+
+</html>
